@@ -1,35 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ✅ SEO Meta Tags — configurados en Lab 15 -->
+    <!-- SEO Meta Tags -->
     <title>Mi Portafolio Web | Desarrollo Front-End</title>
     <meta name="description" content="Portafolio personal de desarrollo web front-end. Proyectos en HTML, CSS y JavaScript.">
     <meta name="keywords" content="desarrollador web, front-end, HTML, CSS, JavaScript, portafolio">
     <meta name="author" content="Jean Franco Garcia Yop">
 
-    <!-- ✅ Open Graph — configurado en Lab 15 -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Mi Portafolio Web">
     <meta property="og:description" content="Proyectos de desarrollo web front-end con HTML, CSS y JavaScript.">
-    <meta property="og:image" content="images/hero.jpg">
+    <meta property="og:image" content="https://lab16-portafolio-two.vercel.app/images/hero.webp">
     <meta property="og:url" content="https://lab16-portafolio-two.vercel.app">
     <meta property="og:type" content="website">
 
     <link rel="stylesheet" href="styles.css">
 
-    <!-- ⚠️ LAB 16 — PASO 3:
-         Este script se carga sin "defer", lo que BLOQUEA el renderizado
-         visual de la página mientras el navegador lo descarga y ejecuta.
-         Solución: agregar el atributo defer →  <script src="app.js" defer> -->
-    <script src="app.js"></script>
+    <!-- LAB 16 - PASO 3: Optimización de JavaScript -->
+    <script src="app.js" defer></script>
 </head>
 <body>
 
-    <!-- ══════════════════════════════════════════
-         NAVEGACIÓN
-    ══════════════════════════════════════════ -->
+    <!-- NAVEGACIÓN -->
     <nav id="navbar">
         <div class="nav-container">
             <a href="#inicio" class="nav-logo">&lt;DevPortafolio /&gt;</a>
@@ -42,13 +38,15 @@
         </div>
     </nav>
 
-    <!-- ══════════════════════════════════════════
-         HERO — Imagen ABOVE THE FOLD
-         ✅ Esta imagen NO necesita lazy loading
-            porque es lo primero que el usuario ve.
-    ══════════════════════════════════════════ -->
+    <!-- HERO - Imagen ABOVE THE FOLD -->
+    <!-- Imagen principal optimizada sin Lazy Loading -->
     <section id="inicio" class="hero">
-        <img src="images/hero.jpg" alt="Banner principal del portafolio" class="hero-bg">
+        <img src="images/hero.webp"
+             alt="Banner principal del portafolio"
+             class="hero-bg"
+             width="1200"
+             height="500">
+
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <p class="hero-greeting">👋 Hola, soy</p>
@@ -58,14 +56,8 @@
         </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         PROYECTOS — Imágenes BELOW THE FOLD
-         ⚠️ LAB 16 — PASO 2:
-         Estas imágenes están fuera de la vista
-         inicial (below the fold). Se deben optimizar
-         agregando: loading="lazy"  width="800"  height="500"
-         y convirtiendo el formato de .jpg a .webp
-    ══════════════════════════════════════════ -->
+    <!-- LAB 16 - PASO 2: Optimización de imágenes -->
+    <!-- PROYECTOS - Imágenes BELOW THE FOLD -->
     <section id="proyectos" class="projects-section">
         <div class="container">
             <h2 class="section-title">Mis Proyectos</h2>
@@ -74,7 +66,12 @@
             <div class="projects-grid">
 
                 <div class="project-card">
-                    <img src="images/proyecto1.jpg" alt="Proyecto 1 - Tienda Online">
+                    <img src="images/proyecto1.webp"
+                         alt="Proyecto 1 - Tienda Online"
+                         loading="lazy"
+                         width="800"
+                         height="500">
+
                     <div class="card-content">
                         <span class="badge">HTML / CSS</span>
                         <h3>Tienda Online</h3>
@@ -83,7 +80,12 @@
                 </div>
 
                 <div class="project-card">
-                    <img src="images/proyecto2.jpg" alt="Proyecto 2 - Dashboard Admin">
+                    <img src="images/proyecto2.webp"
+                         alt="Proyecto 2 - Dashboard Admin"
+                         loading="lazy"
+                         width="800"
+                         height="500">
+
                     <div class="card-content">
                         <span class="badge">JavaScript</span>
                         <h3>Dashboard Admin</h3>
@@ -92,7 +94,12 @@
                 </div>
 
                 <div class="project-card">
-                    <img src="images/proyecto3.jpg" alt="Proyecto 3 - Blog Personal">
+                    <img src="images/proyecto3.webp"
+                         alt="Proyecto 3 - Blog Personal"
+                         loading="lazy"
+                         width="800"
+                         height="500">
+
                     <div class="card-content">
                         <span class="badge">CSS Grid</span>
                         <h3>Blog Personal</h3>
@@ -104,23 +111,23 @@
         </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         SOBRE MÍ
-         ⚠️ LAB 16 — PASO 2:
-         La imagen de perfil también está below the fold.
-         Agregar: loading="lazy"  width="400"  height="400"
-    ══════════════════════════════════════════ -->
+    <!-- SOBRE MÍ - Imagen optimizada con Lazy Loading -->
     <section id="sobre-mi" class="about-section">
         <div class="container about-grid">
 
             <div class="about-image">
-                <img src="images/perfil.jpg" alt="Foto de perfil">
+                <img src="images/perfil.webp"
+                     alt="Foto de perfil"
+                     loading="lazy"
+                     width="400"
+                     height="400">
             </div>
 
             <div class="about-text">
                 <h2 class="section-title">Sobre mí</h2>
                 <p>Soy estudiante de Diseño de Interfaces de Programación Avanzado. Me apasiona crear experiencias web rápidas, accesibles y visualmente atractivas.</p>
                 <p>Actualmente aprendiendo sobre optimización web, Core Web Vitals y buenas prácticas de despliegue continuo.</p>
+
                 <div class="skills-tags">
                     <span class="tag">HTML5</span>
                     <span class="tag">CSS3</span>
@@ -134,22 +141,23 @@
         </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         CONTACTO
-    ══════════════════════════════════════════ -->
+    <!-- CONTACTO -->
     <section id="contacto" class="contact-section">
         <div class="container">
             <h2 class="section-title">Contacto</h2>
             <p class="section-subtitle">¿Tienes algún proyecto en mente? ¡Hablemos!</p>
+
             <div class="contact-info">
                 <div class="contact-item">
                     <span class="contact-icon">📧</span>
-                    <span> jean.garcia@tecsup.edu.pe</span>
+                    <span>jean.garcia@tecsup.edu.pe</span>
                 </div>
+
                 <div class="contact-item">
                     <span class="contact-icon">🐙</span>
                     <span>github.com/jeangarcia-ai</span>
                 </div>
+
                 <div class="contact-item">
                     <span class="contact-icon">🌐</span>
                     <span>lab16-portafolio-two.vercel.app</span>
@@ -158,9 +166,7 @@
         </div>
     </section>
 
-    <!-- ══════════════════════════════════════════
-         FOOTER
-    ══════════════════════════════════════════ -->
+    <!-- FOOTER -->
     <footer>
         <div class="container">
             <p>&copy; <span id="year"></span> Mi Portafolio Web · Hecho con HTML, CSS y JavaScript</p>
